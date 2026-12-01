@@ -1,0 +1,24 @@
+# Entornos y caché de Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Datos institucionales: contienen información personal de estudiantes y
+# docentes (documentos, notas, estrato...). No se versionan.
+Desarrollo Curricular/
+Grupo Docente/
+ICFES (en pausa)/Inscritos/
+Pensum - Plan de estudio.xlsx
+
+# Cachés y salidas generadas a partir de los datos
+*.parquet
+ICFES (en pausa)/*.png
+
+# Logs y configuración local de Streamlit
+logs/
+*.log
+.streamlit/secrets.toml
+
+# Configuración personal de Claude Code
+.claude/settings.local.json
