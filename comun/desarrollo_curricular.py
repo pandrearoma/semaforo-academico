@@ -615,16 +615,20 @@ COLUMNAS_PREPARACION = [
 ]
 
 
-@st.cache_data(show_spinner="Cargando datos académicos...")
-def _cargar_datos_cacheado(columnas, huella_preparacion: str) -> pd.DataFrame:
-    """
-    Devuelve el DataFrame combinado y limpio, usando el caché Parquet cuando
-    está disponible y actualizado. Si no existe o algún archivo de origen es
-    más reciente, reconstruye el caché desde los archivos (más lento, mismo
-    pipeline de limpieza) y lo guarda para las próximas ejecuciones.
+def huella_preparacion() -> str:
+    """Versión pública de _huella_preparacion, para quien guarde resultados
+    derivados de estos datos y necesite saber cuándo invalidarlos."""
+    return _huella_preparacion()
 
-    `huella_preparacion` no se usa dentro: solo forma parte de la clave del
-    caché de Streamlit (ver _huella_preparacion).
+
+def construir_datos_preparados(columnas=None) -> pd.DataFrame:
+    """
+    Devuelve el DataFrame combinado, limpio y preparado, SIN caché de
+    Streamlit (para scripts que generan resúmenes y no deben dejar los
+    millones de filas en memoria). Usa el caché Parquet cuando está
+    disponible y actualizado; si no existe o algún archivo de origen es más
+    reciente, lo reconstruye desde los archivos (más lento, mismo pipeline
+    de limpieza) y lo guarda para las próximas ejecuciones.
     """
     rutas_origen = _buscar_archivos(RUTA_CARPETA, PATRONES_ARCHIVOS)
 
@@ -646,6 +650,13 @@ def _cargar_datos_cacheado(columnas, huella_preparacion: str) -> pd.DataFrame:
     if columnas is not None:
         df = df[[c for c in columnas if c in df.columns]]
     return df
+
+
+@st.cache_data(show_spinner="Cargando datos académicos...")
+def _cargar_datos_cacheado(columnas, huella_preparacion: str) -> pd.DataFrame:
+    """`huella_preparacion` no se usa dentro: solo forma parte de la clave
+    del caché de Streamlit (ver _huella_preparacion)."""
+    return construir_datos_preparados(columnas)
 
 
 def cargar_datos(columnas=None) -> pd.DataFrame:

@@ -13,6 +13,7 @@ Pensum - Plan de estudio.xlsx
 
 # Cachés y salidas generadas a partir de los datos
 *.parquet
+Tablero Docentes y Pensum/resumenes/
 ICFES (en pausa)/*.png
 
 # Logs y configuración local de Streamlit

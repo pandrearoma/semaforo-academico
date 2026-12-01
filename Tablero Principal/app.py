@@ -430,7 +430,7 @@ with tab_evolucion:
             # Eje categórico: si no, plotly lee "2023-1" / "2023-2" como fechas
             # (enero / febrero de 2023) y muestra meses en vez de semestres.
             fig_promedio_tiempo.update_xaxes(type="category")
-            st.plotly_chart(fig_promedio_tiempo, use_container_width=True)
+            st.plotly_chart(fig_promedio_tiempo, width="stretch")
 
             col_izq, col_der = st.columns(2)
             with col_izq:
@@ -443,7 +443,7 @@ with tab_evolucion:
                 )
                 fig_aprob_tiempo.update_layout(height=380)
                 fig_aprob_tiempo.update_xaxes(type="category")
-                st.plotly_chart(fig_aprob_tiempo, use_container_width=True)
+                st.plotly_chart(fig_aprob_tiempo, width="stretch")
 
             with col_der:
                 st.subheader("Matrícula (Estudiantes Únicos) por Periodo")
@@ -455,7 +455,7 @@ with tab_evolucion:
                 )
                 fig_matricula_tiempo.update_layout(height=380)
                 fig_matricula_tiempo.update_xaxes(type="category")
-                st.plotly_chart(fig_matricula_tiempo, use_container_width=True)
+                st.plotly_chart(fig_matricula_tiempo, width="stretch")
 
 # --------------------------------------------------------------------------
 # PESTAÑA 1: RENDIMIENTO POR ASIGNATURA
@@ -519,7 +519,7 @@ with tab1:
                 height=450,
                 coloraxis_showscale=False,
             )
-            st.plotly_chart(fig_asignaturas, use_container_width=True)
+            st.plotly_chart(fig_asignaturas, width="stretch")
             st.caption(
                 f"Promedio ajustado por tamaño (bayesiano, k={K_BAYESIANO}): las asignaturas con "
                 f"pocas matrículas se acercan al promedio global ({promedio_global_asignatura:.2f}) "
@@ -545,7 +545,7 @@ with tab1:
                 annotation_text="Nota Mínima Aprobatoria (3.0)",
             )
             fig_histograma.update_layout(height=450, yaxis_title="Frecuencia")
-            st.plotly_chart(fig_histograma, use_container_width=True)
+            st.plotly_chart(fig_histograma, width="stretch")
         else:
             st.info("No hay datos suficientes para mostrar este gráfico.")
 
@@ -634,7 +634,7 @@ with tab2:
                     height=max(350, 24 * len(datos)),
                     coloraxis_showscale=False,
                 )
-                st.plotly_chart(fig_docentes, use_container_width=True)
+                st.plotly_chart(fig_docentes, width="stretch")
         st.caption(
             f"Promedio global: {promedio_global_docente:.2f}. {texto_ajuste}"
             + (" Las cancelaciones selectivas cuentan como 0." if contar_cancelaciones else "")
@@ -681,7 +681,7 @@ with tab2:
                 font={"size": 11, "color": "gray"},
             )
         fig_cuadrantes.update_layout(height=550)
-        st.plotly_chart(fig_cuadrantes, use_container_width=True)
+        st.plotly_chart(fig_cuadrantes, width="stretch")
         st.caption(
             f"Líneas punteadas: promedio global ({promedio_referencia:.2f}) y cancelación selectiva "
             f"global ({cancelacion_referencia:.1f}%). Cancelación selectiva: el estudiante canceló "
@@ -719,7 +719,7 @@ with tab2:
             height=max(350, 24 * len(mas_cancelacion)),
             coloraxis_showscale=False,
         )
-        st.plotly_chart(fig_cancelacion, use_container_width=True)
+        st.plotly_chart(fig_cancelacion, width="stretch")
     else:
         st.info("No hay docentes con notas para los filtros seleccionados.")
 
@@ -746,7 +746,7 @@ with tab_facultad:
         )
         fig_heatmap.update_layout(height=350)
         fig_heatmap.update_xaxes(type="category")  # años como etiquetas, no como eje numérico
-        st.plotly_chart(fig_heatmap, use_container_width=True)
+        st.plotly_chart(fig_heatmap, width="stretch")
     else:
         st.info("No hay datos suficientes para mostrar este gráfico.")
 
@@ -781,7 +781,7 @@ with tab_facultad:
             height=500,
             coloraxis_showscale=False,
         )
-        st.plotly_chart(fig_programas, use_container_width=True)
+        st.plotly_chart(fig_programas, width="stretch")
     else:
         st.info("No hay programas con al menos 30 registros para los filtros seleccionados.")
 
@@ -863,7 +863,7 @@ with tab_horarios:
             return "<br>".join(lineas)
 
         texto_asignaturas = por_asignatura.groupby(["Dia", "Franja"], observed=True).apply(
-            listar_asignaturas
+            listar_asignaturas, include_groups=False
         )
         # Celdas con pocos registros dan promedios poco fiables: se ocultan.
         resumen_horario = resumen_horario[resumen_horario["registros"] >= MINIMO_REGISTROS_HORARIO]
@@ -936,7 +936,7 @@ with tab_horarios:
                 ),
             )
             fig_horario.update_layout(height=max(400, 32 * len(etiquetas_hora)))
-            st.plotly_chart(fig_horario, use_container_width=True)
+            st.plotly_chart(fig_horario, width="stretch")
             if ajustado:
                 st.caption(
                     "Cada celda compara las notas de ese horario con el promedio de las mismas "
@@ -980,7 +980,7 @@ with tab_desercion:
         fig_resultado.update_layout(
             yaxis={"categoryorder": "total ascending"}, height=420, coloraxis_showscale=False
         )
-        st.plotly_chart(fig_resultado, use_container_width=True)
+        st.plotly_chart(fig_resultado, width="stretch")
     else:
         st.info("No hay datos suficientes para mostrar este gráfico.")
 
@@ -1024,7 +1024,7 @@ with tab_desercion:
                 )
                 fig_resultado_tiempo.update_layout(height=420)
                 fig_resultado_tiempo.update_xaxes(type="category")  # ver nota en Evolución Temporal
-                st.plotly_chart(fig_resultado_tiempo, use_container_width=True)
+                st.plotly_chart(fig_resultado_tiempo, width="stretch")
             else:
                 st.info("No hay datos suficientes para mostrar este gráfico.")
         else:
@@ -1055,7 +1055,7 @@ with tab_desercion:
                 fig_retiro_facultad.update_layout(
                     yaxis={"categoryorder": "total ascending"}, height=420, coloraxis_showscale=False
                 )
-                st.plotly_chart(fig_retiro_facultad, use_container_width=True)
+                st.plotly_chart(fig_retiro_facultad, width="stretch")
             else:
                 st.info("No hay datos suficientes para mostrar este gráfico.")
         else:
@@ -1087,7 +1087,7 @@ with tab_desercion:
             )
             fig_nivel.update_xaxes(dtick=1)
             fig_nivel.update_layout(height=380, coloraxis_showscale=False)
-            st.plotly_chart(fig_nivel, use_container_width=True)
+            st.plotly_chart(fig_nivel, width="stretch")
         else:
             st.info("No hay datos suficientes para mostrar este gráfico.")
     else:
@@ -1113,7 +1113,7 @@ with tab3:
                 labels={"Definitiva": "Nota Definitiva", "Sexo": "Sexo"},
             )
             fig_boxplot.update_layout(height=450, showlegend=False)
-            st.plotly_chart(fig_boxplot, use_container_width=True)
+            st.plotly_chart(fig_boxplot, width="stretch")
         else:
             st.info("No hay datos suficientes para mostrar este gráfico.")
 
@@ -1137,7 +1137,7 @@ with tab3:
             )
             fig_lineas.update_layout(height=450)
             fig_lineas.update_xaxes(dtick=1)
-            st.plotly_chart(fig_lineas, use_container_width=True)
+            st.plotly_chart(fig_lineas, width="stretch")
         else:
             st.info("No hay datos suficientes para mostrar este gráfico.")
 
@@ -1175,7 +1175,7 @@ with tab_socioeconomico:
                 },
             )
             fig_comuna.update_layout(yaxis={"categoryorder": "total ascending"}, height=500)
-            st.plotly_chart(fig_comuna, use_container_width=True)
+            st.plotly_chart(fig_comuna, width="stretch")
             st.caption(
                 "El color de cada barra indica el promedio definitivo de esa comuna/municipio; "
                 "el largo indica cuántos estudiantes únicos provienen de ahí."
@@ -1205,7 +1205,7 @@ with st.expander("🗂️ Vista Previa de Datos Detallados"):
 
     st.dataframe(
         df_filtrado[columnas_vista_previa],
-        use_container_width=True,
+        width="stretch",
         height=400,
     )
 

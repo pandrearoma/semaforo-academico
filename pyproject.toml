@@ -2,21 +2,22 @@
 name = "analitica-academica-itm"
 version = "0.1.0"
 description = "Tableros Streamlit de analítica académica del ITM"
-requires-python = "==3.8.*"
-# Versiones fijadas a las que ya usaba el venv anterior: pandas 2.0.x y
-# numpy 1.24.x son las últimas compatibles con Python 3.8.
+requires-python = ">=3.12,<3.13"
 dependencies = [
-    "numpy==1.24.4",
-    "openpyxl==3.1.5",
-    "pandas==2.0.3",
-    "plotly==7.1.0",
-    "pyarrow==17.0.0",
-    "streamlit==1.40.1",
+    "duckdb>=1.1",
+    "numpy>=2.0",
+    "openpyxl>=3.1",
+    # pandas 3 cambia el tipo por defecto del texto (dtype "str" en vez de
+    # object) y el manejo de copias; la limpieza de comun asume pandas 2.
+    "pandas>=2.2,<3",
+    "plotly>=5.24",
+    "pyarrow>=17",
+    "streamlit>=1.45",
 ]
 
 [dependency-groups]
 # Solo para el proyecto en pausa "ICFES (en pausa)/". Instalar con: uv sync --group icfes
-icfes = ["matplotlib==3.7.5"]
+icfes = ["matplotlib>=3.9"]
 
 [tool.uv]
 package = false
